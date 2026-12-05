@@ -16,7 +16,7 @@ const ico=k=>`<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${IC
 const FOTO_HERO=`<img class="foto-hero" src="https://images.pexels.com/photos/32423069/pexels-photo-32423069.jpeg?auto=compress&cs=tinysrgb&w=900&h=680&fit=crop" alt="Familia feliz disfrutando un día soleado en el parque" loading="eager" onerror="this.style.display='none'">`;
 const ILUSTRACION=`<svg class="ilustra" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Familia feliz y protegida">
 <circle cx="200" cy="165" r="145" fill="#fff" opacity=".10"/><circle cx="200" cy="165" r="108" fill="#fff" opacity=".10"/>
-<path d="M200 34l66 25v49c0 46-30 76-66 92-36-16-66-46-66-92V59z" fill="#fff"/><path d="M190 84h20v24h24v20h-24v24h-20v-24h-24v-20h24z" fill="#14A38B"/>
+<path d="M200 34l66 25v49c0 46-30 76-66 92-36-16-66-46-66-92V59z" fill="#fff"/><path d="M190 84h20v24h24v20h-24v24h-20v-24h-24v-20h24z" fill="#1866B0"/>
 <path d="M80 92c0-8 10-11 14-4 4-7 14-4 14 4 0 9-14 16-14 16s-14-7-14-16z" fill="#FFB4A8"/><path d="M300 70c0-6 8-8 11-3 3-5 11-3 11 3 0 7-11 12-11 12s-11-5-11-12z" fill="#FFD6A5"/>
 <ellipse cx="200" cy="302" rx="165" ry="12" fill="#000" opacity=".13"/>
 <rect x="97" y="262" width="15" height="38" rx="7" fill="#24476E"/><rect x="118" y="262" width="15" height="38" rx="7" fill="#24476E"/>
@@ -480,7 +480,7 @@ function piePDF(doc){const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.se
 async function pdfCarnets(){
   try{const J=await cargarPDF(),y=ui.fam,doc=new J({unit:'mm',format:'a4'});doc.setFontSize(16);doc.setTextColor(11,79,138);doc.text(lat('Carnets FamilIA Salud · '+y.familia.titular),15,18);
     for(const [i,m] of y.miembros.entries()){const col=i%2,fil=Math.floor(i/2)%5,x=15+col*95,yy=28+fil*56;if(i>0&&i%10===0){doc.addPage()}
-      doc.setFillColor(11,79,138);doc.roundedRect(x,yy,85.6,54,4,4,'F');doc.setFillColor(20,163,139);doc.rect(x,yy+50,85.6,4,'F');
+      doc.setFillColor(11,79,138);doc.roundedRect(x,yy,85.6,54,4,4,'F');doc.setFillColor(24,102,176);doc.rect(x,yy+50,85.6,4,'F');
       doc.setTextColor(255,255,255);doc.setFontSize(11);doc.text('FamilIA Salud',x+5,yy+8);doc.setFontSize(8);doc.text(lat(m.parentesco),x+80,yy+8,{align:'right'});
       try{const im=await qrDataURL(m.qr);if(im){doc.setFillColor(255,255,255);doc.rect(x+60,yy+20,22,22,'F');doc.addImage(im,'PNG',x+61,yy+21,20,20)}}catch(e){}
       doc.setFontSize(15);doc.text(lat(m.nombre).slice(0,22),x+5,yy+24);doc.setFontSize(8);doc.text('Carnet '+numCarnet(y.familia,i),x+5,yy+34);doc.text(lat('Documento '+m.doc),x+5,yy+39);doc.text(lat('Vigente hasta '+fmt(y.familia.vence)),x+5,yy+44)}

@@ -332,7 +332,7 @@ async function enviarEnlace(correoU, tipo, motivo = 'crear o cambiar') {
   const token = crypto.randomBytes(24).toString('hex');
   await q(`INSERT INTO enlaces(token,correo,tipo,expira) VALUES($1,$2,$3,now()+interval '1 hour')`, [crypto.createHash('sha256').update(token).digest('hex'), correoU, tipo]);
   const destino = DUENO_CUENTAS.includes(correoU) ? DUENO_CORREO : correoU;
-  await correo(destino, 'Su contraseña de FamilIA Salud', `<p>Recibimos una solicitud para ${motivo} la contraseña de la cuenta <b>${hx(correoU)}</b> (${NOMBRE_CUENTA[tipo]}).</p><p><a href="${FRONT}/#/clave/${tipo}/${token}" style="background:#14A38B;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Crear mi contraseña</a></p><p>El enlace sirve una sola vez y vence en 1 hora. Si usted no lo pidió, ignore este mensaje.</p>`);
+  await correo(destino, 'Su contraseña de FamilIA Salud', `<p>Recibimos una solicitud para ${motivo} la contraseña de la cuenta <b>${hx(correoU)}</b> (${NOMBRE_CUENTA[tipo]}).</p><p><a href="${FRONT}/#/clave/${tipo}/${token}" style="background:#1866B0;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Crear mi contraseña</a></p><p>El enlace sirve una sola vez y vence en 1 hora. Si usted no lo pidió, ignore este mensaje.</p>`);
   if (!E.BREVO_API_KEY) console.log(`[enlace] ${correoU} (${tipo}): ${FRONT}/#/clave/${tipo}/${token}`);
 }
 app.post('/api/auth/entrar', h(async (req, res) => {
